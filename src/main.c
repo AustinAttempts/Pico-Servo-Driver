@@ -5,6 +5,7 @@
  */
 
 #include "zephyr/logging/log_core.h"
+#include <zephyr/app_version.h>
 #include <zephyr/kernel.h>
 #include <zephyr/logging/log.h>
 
