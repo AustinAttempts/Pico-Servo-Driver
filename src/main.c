@@ -13,6 +13,7 @@
 #include <zephyr/kernel.h>
 #include <zephyr/logging/log.h>
 #include <zephyr/shell/shell.h>
+#include <zephyr/sys/util.h>
 
 LOG_MODULE_REGISTER(main, LOG_LEVEL_INF);
 
@@ -59,6 +60,8 @@ int main(void) {
     LOG_ERR("Failed to initalize servos: %d", ret);
     return 0;
   }
+
+  LOG_INF("Servos initalized");
 
   while (1) {
     k_sleep(K_FOREVER);
