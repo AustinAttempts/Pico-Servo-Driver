@@ -1,68 +1,49 @@
-/*
- * Copyright (c) 2019 Intel Corporation
- *
- * SPDX-License-Identifier: Apache-2.0
- */
-
 #include "zephyr/devicetree.h"
-#include "zephyr/logging/log_core.h"
-#include <stdint.h>
-#include <zephyr/app_version.h>
 #include <zephyr/device.h>
 #include <zephyr/drivers/pwm.h>
 #include <zephyr/kernel.h>
 #include <zephyr/logging/log.h>
 #include <zephyr/shell/shell.h>
-#include <zephyr/sys/util.h>
 
 LOG_MODULE_REGISTER(main, LOG_LEVEL_INF);
 
-/* Servo structure to hold PWM sec and configuration */
-struct servo {
-  struct pwm_dt_spec pwm;
-  uint32_t min_pulse_us;
-  uint32_t max_pulse_us;
-  const char *label;
-};
+#define PAN_SERVO_NODE DT_ALIAS(servo_pan)
+#define TILT_SERVO_NODE DT_ALIAS(servo_tilt)
+#define PWM_PERIOD PWM_MSEC(20)
 
-/* initalize a servo from devicetree */
-#define SERVO_INIT(node_id)                                                    \
-  {.pwm = PWM_DT_SPEC_GET(node_id),                                            \
-   .min_pulse_us = DT_PROP_OR(node_id, min_pulse, 1000),                       \
-   .max_pulse_us = DT_PROP_OR(node_id, max_pulse, 2000),                       \
-   .label = DT_PROP_OR(node_id, label, "")}
+static const struct pwm_dt_spec pwm_pan = PWM_DT_SPEC_GET(PAN_SERVO_NODE);
+static const struct pwm_dt_spec pwm_tilt = PWM_DT_SPEC_GET(TILT_SERVO_NODE);
 
-/* Define all servos from devicetree */
-static struct servo servos[] = {
-    SERVO_INIT(DT_NODELABEL(servo_0)),
-    SERVO_INIT(DT_NODELABEL(servo_1)),
-};
-#define NUM_SERVOS ARRAY_SIZE(servos)
+int servo_init(void) {
+  if (!pwm_is_ready_dt(&pwm_pan) || !pwm_is_ready_dt(&pwm_tilt)) {
+    return -ENODEV;
+  }
 
-int servos_init(void) {
-  for (int i = 0; i < NUM_SERVOS; i++) {
-    if (!device_is_ready(servos[i].pwm.dev)) {
-      LOG_ERR("Failed tp initalize servo %d: %s", i, servos[i].label);
-      return -ENODEV;
-    }
+  int ret =
+      pwm_set_dt(&pwm_pan, PWM_PERIOD, DT_PROP(PAN_SERVO_NODE, min_pulse));
+  if (ret) {
+    LOG_ERR("pwm_set_dt returned %d for pan servo", ret);
+    return ret;
+  }
+
+  ret = pwm_set_dt(&pwm_tilt, PWM_PERIOD, DT_PROP(TILT_SERVO_NODE, min_pulse));
+  if (ret) {
+    LOG_ERR("pwm_set_dt returned %d for tilt servo", ret);
+    return ret;
   }
 
   return 0;
 }
 
 int main(void) {
-  LOG_INF("USB CDC ACM Shell started");
-  LOG_INF("Connect via serial terminal to see this shell");
+  LOG_INF("USB CDC ACM Shell with Servo Control starting...");
 
-  int ret;
-  ret = servos_init();
-  if (ret < 0) {
-    LOG_ERR("Failed to initalize servos: %d", ret);
-    return 0;
+  /* Give USB time to enumerate */
+  k_sleep(K_SECONDS(2));
+  if (servo_init() < 0) {
+    LOG_ERR("servo initialization failed");
   }
-
-  LOG_INF("Servos initalized");
-
+  /* Shell runs in background */
   while (1) {
     k_sleep(K_FOREVER);
   }
