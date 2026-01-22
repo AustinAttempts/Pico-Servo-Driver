@@ -1,0 +1,26 @@
+description: PWM-driven servo motors
+
+compatible: "pwm-servos"
+
+child-binding:
+  description: PWM servo motor
+  
+  properties:
+    pwms:
+      type: phandle-array
+      required: true
+      description: PWM specifier driving the servo motor
+    
+    label:
+      type: string
+      description: Human readable string describing the servo
+    
+    min-pulse:
+      type: int
+      required: true
+      description: Minimum pulse width in microseconds
+    
+    max-pulse:
+      type: int
+      required: true
+      description: Maximum pulse width in microseconds

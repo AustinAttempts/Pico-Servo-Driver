@@ -9,13 +9,209 @@
     zephyr,console = &cdc_acm_uart0;
     zephyr,shell-uart = &cdc_acm_uart0;
   };
+
+  aliases {
+    servo0 = &servo_0;
+    servo1 = &servo_1;
+    servo2 = &servo_2;
+    servo3 = &servo_3;
+    servo4 = &servo_4;
+    servo5 = &servo_5;
+    servo6 = &servo_6;
+    servo7 = &servo_7;
+    servo8 = &servo_8;
+    servo9 = &servo_9;
+    servo10 = &servo_10;
+    servo11 = &servo_11;
+    servo12 = &servo_12;
+    servo13 = &servo_13;
+    servo14 = &servo_14;
+    servo15 = &servo_15;
+  };
+
+  pwm_servos {
+    compatible = "pwm-servos";
+
+    servo_0: servo_0 {
+      pwms = <&pwm 0 PWM_MSEC(20) PWM_POLARITY_NORMAL>;
+      label = "Servo 0 - GP0";
+      min-pulse = <500>;
+      max-pulse = <2500>;
+    };
+
+    servo_1: servo_1 {
+      pwms = <&pwm 1 PWM_MSEC(20) PWM_POLARITY_NORMAL>;
+      label = "Servo 1 - GP1";
+      min-pulse = <500>;
+      max-pulse = <2500>;
+    };
+
+    servo_2: servo_2 {
+      pwms = <&pwm 2 PWM_MSEC(20) PWM_POLARITY_NORMAL>;
+      label = "Servo 2 - GP2";
+      min-pulse = <500>;
+      max-pulse = <2500>;
+    };
+
+    servo_3: servo_3 {
+      pwms = <&pwm 3 PWM_MSEC(20) PWM_POLARITY_NORMAL>;
+      label = "Servo 3 - GP3";
+      min-pulse = <500>;
+      max-pulse = <2500>;
+    };
+
+    servo_4: servo_4 {
+      pwms = <&pwm 4 PWM_MSEC(20) PWM_POLARITY_NORMAL>;
+      label = "Servo 4 - GP4";
+      min-pulse = <500>;
+      max-pulse = <2500>;
+    };
+
+    servo_5: servo_5 {
+      pwms = <&pwm 5 PWM_MSEC(20) PWM_POLARITY_NORMAL>;
+      label = "Servo 5 - GP5";
+      min-pulse = <500>;
+      max-pulse = <2500>;
+    };
+
+    servo_6: servo_6 {
+      pwms = <&pwm 6 PWM_MSEC(20) PWM_POLARITY_NORMAL>;
+      label = "Servo 6 - GP6";
+      min-pulse = <500>;
+      max-pulse = <2500>;
+    };
+
+    servo_7: servo_7 {
+      pwms = <&pwm 7 PWM_MSEC(20) PWM_POLARITY_NORMAL>;
+      label = "Servo 7 - GP7";
+      min-pulse = <500>;
+      max-pulse = <2500>;
+    };
+    
+    servo_8: servo_8 {
+      pwms = <&pwm 8 PWM_MSEC(20) PWM_POLARITY_NORMAL>;
+      label = "Servo 8 - GP8";
+      min-pulse = <500>;
+      max-pulse = <2500>;
+    };
+
+    servo_9: servo_9 {
+      pwms = <&pwm 9 PWM_MSEC(20) PWM_POLARITY_NORMAL>;
+      label = "Servo 9 - GP9";
+      min-pulse = <500>;
+      max-pulse = <2500>;
+    };
+
+    servo_10: servo_10 {
+      pwms = <&pwm 10 PWM_MSEC(20) PWM_POLARITY_NORMAL>;
+      label = "Servo 10 - GP10";
+      min-pulse = <500>;
+      max-pulse = <2500>;
+    };
+
+    servo_11: servo_11 {
+      pwms = <&pwm 11 PWM_MSEC(20) PWM_POLARITY_NORMAL>;
+      label = "Servo 11 - GP11";
+      min-pulse = <500>;
+      max-pulse = <2500>;
+    };
+
+    servo_12: servo_12 {
+      pwms = <&pwm 12 PWM_MSEC(20) PWM_POLARITY_NORMAL>;
+      label = "Servo 12 - GP12";
+      min-pulse = <500>;
+      max-pulse = <2500>;
+    };
+
+    servo_13: servo_13 {
+      pwms = <&pwm 13 PWM_MSEC(20) PWM_POLARITY_NORMAL>;
+      label = "Servo 13 - GP13";
+      min-pulse = <500>;
+      max-pulse = <2500>;
+    };
+
+    servo_14: servo_14 {
+      pwms = <&pwm 14 PWM_MSEC(20) PWM_POLARITY_NORMAL>;
+      label = "Servo 14 - GP14";
+      min-pulse = <500>;
+      max-pulse = <2500>;
+    };
+
+    servo_15: servo_15 {
+      pwms = <&pwm 15 PWM_MSEC(20) PWM_POLARITY_NORMAL>;
+      label = "Servo 15 - GP15";
+      min-pulse = <500>;
+      max-pulse = <2500>;
+    };
+  };
 };
 
 &zephyr_udc0 {
   status = "okay";
 
-	cdc_acm_uart0: cdc_acm_uart0 {
-		compatible = "zephyr,cdc-acm-uart";
-		label = "Zephyr USB CDC-ACM";
-	};
+  cdc_acm_uart0: cdc_acm_uart0 {
+    compatible = "zephyr,cdc-acm-uart";
+    label = "Zephyr USB CDC-ACM";
+  };
+};
+
+&pwm {
+  status = "okay";
+  pinctrl-0 = <&pwm_ch0_default &pwm_ch1_default &pwm_ch2_default &pwm_ch3_default
+               &pwm_ch4_default &pwm_ch5_default &pwm_ch6_default &pwm_ch7_default
+               &pwm_ch8_default &pwm_ch9_default &pwm_ch10_default &pwm_ch11_default
+               &pwm_ch12_default &pwm_ch13_default &pwm_ch14_default &pwm_ch15_default>;
+  pinctrl-names = "default";
+  divider-int-0 = <255>;
+};
+
+&pinctrl {
+  pwm_ch0_default: pwm_ch0_default {
+    group1 { pinmux = <PWM_0A_P0>; };
+  };
+  pwm_ch1_default: pwm_ch1_default {
+    group1 { pinmux = <PWM_0B_P1>; };
+  };
+  pwm_ch2_default: pwm_ch2_default {
+    group1 { pinmux = <PWM_1A_P2>; };
+  };
+  pwm_ch3_default: pwm_ch3_default {
+    group1 { pinmux = <PWM_1B_P3>; };
+  };
+  pwm_ch4_default: pwm_ch4_default {
+    group1 { pinmux = <PWM_2A_P4>; };
+  };
+  pwm_ch5_default: pwm_ch5_default {
+    group1 { pinmux = <PWM_2B_P5>; };
+  };
+  pwm_ch6_default: pwm_ch6_default {
+    group1 { pinmux = <PWM_3A_P6>; };
+  };
+  pwm_ch7_default: pwm_ch7_default {
+    group1 { pinmux = <PWM_3B_P7>; };
+  };
+  pwm_ch8_default: pwm_ch8_default {
+    group1 { pinmux = <PWM_4A_P8>; };
+  };
+  pwm_ch9_default: pwm_ch9_default {
+    group1 { pinmux = <PWM_4B_P9>; };
+  };
+  pwm_ch10_default: pwm_ch10_default {
+    group1 { pinmux = <PWM_5A_P10>; };
+  };
+  pwm_ch11_default: pwm_ch11_default {
+    group1 { pinmux = <PWM_5B_P11>; };
+  };
+  pwm_ch12_default: pwm_ch12_default {
+    group1 { pinmux = <PWM_6A_P12>; };
+  };
+  pwm_ch13_default: pwm_ch13_default {
+    group1 { pinmux = <PWM_6B_P13>; };
+  };
+  pwm_ch14_default: pwm_ch14_default {
+    group1 { pinmux = <PWM_7A_P14>; };
+  };
+  pwm_ch15_default: pwm_ch15_default {
+    group1 { pinmux = <PWM_7B_P15>; };
+  };
 };
