@@ -38,11 +38,11 @@ int servo_init(void) {
 int main(void) {
   LOG_INF("USB CDC ACM Shell with Servo Control starting...");
 
-  /* Give USB time to enumerate */
-  k_sleep(K_SECONDS(2));
   if (servo_init() < 0) {
     LOG_ERR("servo initialization failed");
   }
+  LOG_INF("Servos initialization complete...");
+
   /* Shell runs in background */
   while (1) {
     k_sleep(K_FOREVER);
