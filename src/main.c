@@ -25,24 +25,22 @@ static int servo_init(void) {
   }
 
   /* Compute middle position (90°) for pan servo */
-  uint32_t pan_min_us = DT_PROP(PAN_SERVO_NODE, min_pulse);
-  uint32_t pan_max_us = DT_PROP(PAN_SERVO_NODE, max_pulse);
-  uint32_t pan_mid_us = (pan_min_us + pan_max_us) / 2;
-  uint32_t pan_mid_ns = PWM_USEC(pan_mid_us);
+  uint32_t pan_min = DT_PROP(PAN_SERVO_NODE, min_pulse);
+  uint32_t pan_max = DT_PROP(PAN_SERVO_NODE, max_pulse);
+  uint32_t pan_mid = (pan_min + pan_max) / 2;
 
-  int ret = pwm_set_dt(&pwm_pan, pwm_pan.period, pan_mid_ns);
+  int ret = pwm_set_dt(&pwm_pan, pwm_pan.period, pan_mid);
   if (ret) {
     LOG_ERR("Failed to set pan servo to middle: %d", ret);
     return ret;
   }
 
   /* Compute middle position (90°) for tilt servo */
-  uint32_t tilt_min_us = DT_PROP(TILT_SERVO_NODE, min_pulse);
-  uint32_t tilt_max_us = DT_PROP(TILT_SERVO_NODE, max_pulse);
-  uint32_t tilt_mid_us = (tilt_min_us + tilt_max_us) / 2;
-  uint32_t tilt_mid_ns = PWM_USEC(tilt_mid_us);
+  uint32_t tilt_min = DT_PROP(TILT_SERVO_NODE, min_pulse);
+  uint32_t tilt_max = DT_PROP(TILT_SERVO_NODE, max_pulse);
+  uint32_t tilt_mid = (tilt_min + tilt_max) / 2;
 
-  ret = pwm_set_dt(&pwm_tilt, pwm_tilt.period, tilt_mid_ns);
+  ret = pwm_set_dt(&pwm_tilt, pwm_tilt.period, tilt_mid);
   if (ret) {
     LOG_ERR("Failed to set tilt servo to middle: %d", ret);
     return ret;
